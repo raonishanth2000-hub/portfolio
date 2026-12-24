@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nishanth Rao | AI and Machine Learning student</title>
+<meta name="description" content="Portfolio of Nishanth Rao, B.Tech student in AI and Machine Learning at Newton School of Technology, Bengaluru.">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* One file, no libraries, no images. Colours are in :root. Every animation is listed in the comment at the top of the script. */
+:root {
+  --bg: #eef0fb;
+  --ink: #14162b;
+  --muted: #565b78;
+  --violet: #5b4bd8;
+  --violet2: #8a6cf0;
+  --lav: #e4defc;
+  --mint: #93e6c6;
+  --sun: #ffd776;
+  --sky: #b2cdff;
+  --coral: #ff9f84;
+  --white: #ffffff;
+  --radius: 26px;
+  --gap: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 17px; line-height: 1.6; overflow-x: hidden;
+}
+a { color: var(--violet); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Floating pill navigation ---------- */
+.nav { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; align-items: center; gap: 4px; padding: 6px; background: rgba(255,255,255,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(20,22,43,.08); border-radius: 999px; box-shadow: 0 8px 30px rgba(40,40,100,.10); max-width: calc(100vw - 24px); }
+.nav a { color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s; }
+.nav a:hover { background: var(--lav); color: var(--ink); }
+.nav a.cta { background: var(--ink); color: #fff; }
+.nav a.cta:hover { background: var(--violet); color: #fff; }
+
+/* ---------- Bento grids ---------- */
+main { padding-top: 84px; }
+section { padding: 22px 0 14px; }
+.sh { margin: 28px 4px 16px; font-size: 14px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+.s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s4 { grid-column: span 4; }
+.r2 { grid-row: span 2; }
+
+.tile { position: relative; background: var(--white); border-radius: var(--radius); padding: 28px; overflow: hidden; border: 1px solid rgba(20,22,43,.05); box-shadow: 0 2px 0 rgba(20,22,43,.03), 0 10px 30px rgba(60,60,130,.07); transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
+.tile:hover { transform: translateY(-5px); box-shadow: 0 2px 0 rgba(20,22,43,.03), 0 22px 44px rgba(60,60,130,.14); }
+.tile h3 { margin: 0 0 4px; font-size: 22px; line-height: 1.25; font-weight: 750; letter-spacing: -.01em; }
+.tile p { margin: 8px 0 0; font-size: 16px; }
+.tile .meta { margin: 0 0 6px; font-size: 13.5px; font-weight: 700; letter-spacing: .02em; opacity: .75; }
+.lav { background: var(--lav); } .mint { background: var(--mint); } .sun { background: var(--sun); } .sky { background: var(--sky); } .coral { background: var(--coral); }
+.ink { background: var(--ink); color: #fff; } .ink a { color: #b9aefc; }
+.ink .meta { opacity: .8; }
+.lav, .mint, .sun, .sky, .coral { border-color: transparent; }
+
+/* Pop in as it scrolls into view */
+.js .tile { opacity: 0; transform: translateY(26px) scale(.97); transition: opacity .7s cubic-bezier(.2,.7,.2,1) var(--d, 0s), transform .7s cubic-bezier(.2,.7,.2,1) var(--d, 0s), box-shadow .3s; }
+.js .tile.in { opacity: 1; transform: none; }
+.js .tile.in:hover { transform: translateY(-5px); }
+
+/* ---------- Intro tile ---------- */
+.intro { color: #fff; padding: 40px; min-height: 420px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(120deg, #4a3ccc, #7a5ae8, #9a6cf2, #5b4bd8); background-size: 300% 300%; animation: flow 14s ease-in-out infinite; }
+@keyframes flow { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.intro .shape { position: absolute; border: 2px solid rgba(255,255,255,.22); pointer-events: none; }
+.intro .s-a { width: 180px; height: 180px; border-radius: 50%; right: -50px; top: -50px; animation: float 9s ease-in-out infinite; }
+.intro .s-b { width: 110px; height: 110px; border-radius: 28px; right: -24px; bottom: -24px; animation: float 11s ease-in-out infinite reverse; }
+.intro .s-c { width: 46px; height: 46px; border-radius: 50%; right: 36%; top: 26px; background: rgba(255,255,255,.14); border: 0; animation: float 7s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-16px) rotate(12deg); } }
+.status { display: inline-flex; align-self: flex-start; align-items: center; gap: 9px; padding: 5px 14px; border-radius: 999px; background: rgba(255,255,255,.16); font-size: 14px; font-weight: 600; margin-bottom: 20px; position: relative; }
+.status i { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(147,230,198,.7); } 50% { box-shadow: 0 0 0 8px rgba(147,230,198,0); } }
+.intro h1 { position: relative; margin: 0 0 14px; font-size: clamp(40px, 6vw, 68px); line-height: 1.02; font-weight: 800; letter-spacing: -.03em; }
+.intro p.lead { position: relative; margin: 0 0 26px; max-width: 46ch; font-size: 18px; color: rgba(255,255,255,.88); }
+.btns { position: relative; display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; padding: 11px 22px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 15.5px; border: 1.5px solid rgba(255,255,255,.5); color: #fff; transition: transform .2s, background .2s, color .2s; }
+.btn:hover { transform: translateY(-3px); background: rgba(255,255,255,.16); color: #fff; }
+.btn.solid { background: #fff; color: var(--violet); border-color: #fff; }
+.btn.solid:hover { background: #fff; color: var(--ink); }
+.btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn.dark:hover { background: var(--violet); border-color: var(--violet); color: #fff; }
+.btn.line { color: var(--ink); border-color: rgba(20,22,43,.35); }
+.btn.line:hover { background: rgba(255,255,255,.5); color: var(--ink); }
+
+/* Small tiles beside the intro */
+.clock { display: flex; flex-direction: column; justify-content: space-between; min-height: 200px; }
+.clock .big { white-space: nowrap; font-size: clamp(24px, 2.3vw, 34px); font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.resume { display: flex; flex-direction: column; justify-content: space-between; min-height: 200px; text-decoration: none; color: var(--ink); }
+.resume:hover { color: var(--ink); }
+.resume .t { font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.resume .arrow { align-self: flex-end; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: #fff; font-size: 22px; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.resume:hover .arrow { transform: translate(4px, -4px) rotate(-12deg); }
+.glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: center; text-align: center; }
+.glance b { display: block; font-size: clamp(38px, 4.4vw, 54px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; color: var(--violet); }
+.glance span { font-size: 14.5px; color: var(--muted); line-height: 1.3; display: block; }
+
+/* About */
+.about p { margin: 0 0 14px; max-width: 70ch; }
+.about p:first-of-type { margin-top: 10px; }
+.facts { margin: 12px 0 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+.facts dt { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; }
+
+/* Skills: two rows of chips that slide sideways */
+.marq { padding: 26px 0; }
+.marq h3 { padding: 0 28px; margin-bottom: 14px; }
+.row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); margin-top: 10px; }
+.track { display: flex; gap: 10px; width: max-content; animation: slide 38s linear infinite; }
+.row.rev .track { animation-direction: reverse; animation-duration: 44s; }
+.marq:hover .track { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.chip { padding: 7px 16px; border-radius: 999px; background: var(--lav); color: var(--ink); font-weight: 650; font-size: 15px; white-space: nowrap; }
+.chip.a { background: var(--mint); } .chip.b { background: var(--sun); } .chip.c { background: var(--sky); } .chip.d { background: var(--coral); }
+
+/* Projects, hackathons, open source */
+.num { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--violet); color: #fff; font-weight: 800; margin-bottom: 14px; }
+.ink .num { background: var(--violet2); }
+.tags { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { padding: 2px 12px; border-radius: 999px; background: rgba(20,22,43,.08); font-size: 13.5px; font-weight: 650; }
+.ink .tags li { background: rgba(255,255,255,.14); }
+.link { display: inline-block; margin-top: 14px; font-weight: 750; font-size: 15px; text-decoration: none; }
+.link span { display: inline-block; transition: transform .2s; }
+.link:hover span { transform: translateX(5px); }
+.prs { list-style: none; margin: 16px 0 0; padding: 0; }
+.prs li { display: grid; grid-template-columns: 62px 74px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(20,22,43,.10); font-size: 15px; color: var(--muted); }
+.prs b { color: var(--ink); }
+
+/* Contact */
+.contact { background: linear-gradient(120deg, var(--coral), var(--sun)); padding: 44px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+.contact h2 { margin: 0 0 10px; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; font-weight: 800; letter-spacing: -.03em; }
+.contact p { margin: 0 0 22px; font-size: 18px; max-width: 40ch; }
+.contact dl { margin: 0; display: grid; grid-template-columns: 90px 1fr; gap: 8px 12px; font-size: 15.5px; }
+.contact dt { font-weight: 700; opacity: .7; }
+.contact dd { margin: 0; overflow-wrap: anywhere; }
+.contact a { color: var(--ink); }
+
+footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 960px) {
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .s3, .s4 { grid-column: span 2; }
+  .r2 { grid-row: auto; }
+  .contact { grid-template-columns: 1fr; padding: 32px; }
+  .nav a.hide { display: none; }
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 14px; }
+  .bento { grid-template-columns: 1fr; }
+  .s2, .s3, .s4 { grid-column: auto; }
+  .tile { padding: 22px; }
+  .intro { padding: 28px 24px; min-height: 0; }
+  .clock, .resume { min-height: 150px; }
+  .prs li { grid-template-columns: 58px 1fr; }
+  .prs li span { grid-column: 1 / -1; }
+  .contact { padding: 26px 22px; }
+  .contact dl { grid-template-columns: 1fr; gap: 0; }
+  .contact dd { margin-bottom: 10px; }
+  .nav a { padding: 7px 11px; font-size: 14px; }
+}
+/* People who ask their device for less motion get a still page */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .tile { opacity: 1; transform: none; }
+  .track { transform: none; flex-wrap: wrap; width: auto; padding: 0 28px; }
+  .row { -webkit-mask-image: none; mask-image: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <a class="hide" href="#top">Home</a>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a class="hide" href="#hackathons">Hackathons</a>
+  <a class="hide" href="#open-source">Open source</a>
+  <a href="#contact">Contact</a>
+  <a class="cta" href="Nishanth-Rao-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+</nav>
+
+<main id="top">
+<div class="wrap">
+
+  <section aria-label="Introduction">
+    <div class="bento">
+
+      <div class="tile intro s2 r2">
+        <span class="shape s-a" aria-hidden="true"></span><span class="shape s-b" aria-hidden="true"></span><span class="shape s-c" aria-hidden="true"></span>
+        <span class="status"><i></i>Looking for an internship</span>
+        <h1>Hi, I'm Nishanth.</h1>
+        <p class="lead">First-year B.Tech student in AI and Machine Learning at Newton School of Technology, Bengaluru. I learn AI by building small things that work.</p>
+        <div class="btns">
+          <a class="btn solid" href="#projects">See my projects</a>
+          <a class="btn" href="https://github.com/raonishanth2000-hub">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/h-nishanth-rao-733294430/">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="tile sky clock">
+        <div><p class="meta" style="margin:0">Based in</p><h3>Bengaluru, India</h3></div>
+        <div><div class="big" id="clock" aria-label="Current time in Bengaluru">--:--</div><span style="font-size:14px;font-weight:600;opacity:.7">IST, local time</span></div>
+      </div>
+
+      <a class="tile coral resume" href="Nishanth-Rao-Resume.pdf" target="_blank" rel="noopener">
+        <div><p class="meta" style="margin:0">Take a look</p><span class="t">My resume</span><p style="margin-top:6px;font-size:15px">PDF, 2 pages</p></div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <div class="tile s2 glance">
+        <div><b data-count="3">3</b><span>course projects</span></div>
+        <div><b data-count="5">5</b><span>open-source pull requests</span></div>
+        <div><b data-count="5">5</b><span>hackathon entries</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about" aria-label="About">
+    <h2 class="sh">About</h2>
+    <div class="bento">
+      <div class="tile s3 about">
+        <h3>A bit about me</h3>
+        <p>I'm from Kerala and started my B.Tech in <strong>August 2026</strong>. My background is hands-on: I have worked with Arduino, NodeMCU ESP8266 and RFID modules, and with OpenCV and MediaPipe on gesture-controlled AR interfaces. Before college I used a gap period to teach myself probability, permutations and combinations, and I started on linear algebra.</p>
+        <p>Since starting college I have built three course projects, sent five pull requests in the SNAI open-source practice, entered five hackathons and started submitting quantitative alphas in the WorldQuant BRAIN programme.</p>
+        <p><strong>Looking for:</strong> an internship, open-source projects to contribute to (I'm aiming at Google Summer of Code 2027), and teams to build with at hackathons.</p>
+      </div>
+      <div class="tile lav">
+        <h3>Quick facts</h3>
+        <dl class="facts">
+          <div><dt>Studying</dt><dd>B.Tech, AI and ML</dd></div>
+          <div><dt>College</dt><dd>Newton School of Technology</dd></div>
+          <div><dt>From</dt><dd>Kerala</dd></div>
+          <div><dt>Main language</dt><dd>Python</dd></div>
+        </dl>
+      </div>
+
+      <div class="tile s4 marq" id="skills">
+        <h3>Skills and tools</h3>
+        <ul class="sr">
+          <li>Languages: Python (main), C++, HTML, CSS and JavaScript (learning)</li>
+          <li>Libraries and tools: NumPy, OpenCV, MediaPipe, pygame-ce, Tkinter, Git and GitHub, Supabase, Replit</li>
+          <li>Hardware: Arduino, NodeMCU ESP8266, RFID modules</li>
+          <li>Mathematics: probability, permutations and combinations, trigonometry, linear algebra (in progress)</li>
+        </ul>
+        <div class="row" aria-hidden="true"><div class="track">
+          <span class="chip">Python (main)</span><span class="chip a">C++ (learning)</span><span class="chip b">HTML (learning)</span><span class="chip c">CSS (learning)</span><span class="chip d">JavaScript (learning)</span><span class="chip">NumPy</span><span class="chip a">OpenCV</span><span class="chip b">MediaPipe</span><span class="chip c">pygame-ce</span><span class="chip d">Tkinter</span>
+          <span class="chip">Python (main)</span><span class="chip a">C++ (learning)</span><span class="chip b">HTML (learning)</span><span class="chip c">CSS (learning)</span><span class="chip d">JavaScript (learning)</span><span class="chip">NumPy</span><span class="chip a">OpenCV</span><span class="chip b">MediaPipe</span><span class="chip c">pygame-ce</span><span class="chip d">Tkinter</span>
+        </div></div>
+        <div class="row rev" aria-hidden="true"><div class="track">
+          <span class="chip d">Git and GitHub</span><span class="chip c">Supabase</span><span class="chip b">Replit</span><span class="chip a">Arduino</span><span class="chip">NodeMCU ESP8266</span><span class="chip d">RFID modules</span><span class="chip c">Probability</span><span class="chip b">Permutations and combinations</span><span class="chip a">Trigonometry</span><span class="chip">Linear algebra (in progress)</span>
+          <span class="chip d">Git and GitHub</span><span class="chip c">Supabase</span><span class="chip b">Replit</span><span class="chip a">Arduino</span><span class="chip">NodeMCU ESP8266</span><span class="chip d">RFID modules</span><span class="chip c">Probability</span><span class="chip b">Permutations and combinations</span><span class="chip a">Trigonometry</span><span class="chip">Linear algebra (in progress)</span>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-label="Projects">
+    <h2 class="sh">Projects</h2>
+    <div class="bento">
+      <article class="tile ink s2">
+        <span class="num">01</span>
+        <p class="meta">Course project</p>
+        <h3>LLM Playground</h3>
+        <p>A single-file clone of the Groq console playground. You paste your own API key and it makes live, streaming calls to the model, with temperature, max-token and stop-sequence controls, a prompt analyser that spots zero-shot and few-shot prompts, and token and speed readouts. Built for my Software and AI class with no libraries and no backend.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Groq API</li></ul>
+      </article>
+      <article class="tile s2">
+        <span class="num">02</span>
+        <p class="meta">Course project</p>
+        <h3>LLM Pipeline Explorer</h3>
+        <p>A single-file teaching page that shows how a language model turns text into numbers. Part 1 builds a tokenizer vocabulary and encodes sentences. Part 2 plots sentence embeddings in 3D so you can compare spelling-based and meaning-based similarity.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <a class="link" href="https://github.com/raonishanth2000-hub/llm-pipeline">View code on GitHub <span>→</span></a>
+      </article>
+      <article class="tile lav s4">
+        <span class="num">03</span>
+        <p class="meta">Course assignment</p>
+        <h3>Digital Detective</h3>
+        <p style="max-width:80ch">My Diwali assignment: nine missions that run from computer basics through the terminal, the operating system, number systems, Git and GitHub, and networking. Each mission lives in its own folder and was committed separately. It includes a Python number converter that shows a number in binary and hexadecimal.</p>
+        <ul class="tags"><li>Python</li><li>Git</li><li>Terminal</li></ul>
+        <a class="link" href="https://github.com/raonishanth2000-hub/digital-detective-8088">View code on GitHub <span>→</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section id="hackathons" aria-label="Hackathons">
+    <h2 class="sh">Hackathons</h2>
+    <div class="bento">
+      <article class="tile lav s2"><p class="meta">Team Spark Circuit</p><h3>CoNSTruct 2.0, NST x Replit</h3><p>Shortlisted after the ideation round with Pitch Dojo, where AI judges check a pitch's claims against the actual project. I own the Gemini AI part and the demo video.</p></article>
+      <article class="tile mint"><p class="meta">Team Git Guardians · NST x DevForge</p><h3>Devf8rge, Hacktoberfest Hack Day</h3><p>Track 1, maintaining open-source software. We chose the Community Pulse problem statement.</p></article>
+      <article class="tile sun"><p class="meta">Team Beyond The Prompt</p><h3>wHACKiest, Ramaiah</h3><p>I was the team leader.</p></article>
+      <article class="tile sky s2"><p class="meta">Team entry</p><h3>Smart India Hackathon</h3><p>An AI and GIS decision-support idea for disaster-prone regions: mapping multi-hazard red zones and judging how many people safer relocation sites can hold.</p></article>
+      <article class="tile coral s2"><p class="meta">Entry</p><h3>iQOO hackathon</h3><p>I designed Parmanu and wrote its concept brief and pitch deck.</p></article>
+    </div>
+  </section>
+
+  <section id="open-source" aria-label="Open source and programs">
+    <h2 class="sh">Open source and programs</h2>
+    <div class="bento">
+      <article class="tile s3 r2">
+        <p class="meta">nst-org/exercism-java</p>
+        <h3>SNAI open-source practice, NST</h3>
+        <p>Five rounds on the nst-org Java exercises repository, each ending in a pull request with real commands and output as evidence.</p>
+        <ul class="prs">
+          <li><a href="https://github.com/nst-org/exercism-java/pull/38">PR 38</a><b>Orient</b><span>Explained what the shared help.md is for, with quoted lines.</span></li>
+          <li><a href="https://github.com/nst-org/exercism-java/pull/39">PR 39</a><b>Verify</b><span>Ran a Java check that octal 233 equals decimal 155.</span></li>
+          <li><a href="https://github.com/nst-org/exercism-java/pull/41">PR 41</a><b>Limits</b><span>Showed that cutting micro-blog posts by codepoint splits multi-codepoint emoji.</span></li>
+          <li><a href="https://github.com/nst-org/exercism-java/pull/42">PR 42</a><b>Fix</b><span>Corrected a false statement in the blackjack hints and traced the reference solution to prove it.</span></li>
+          <li><a href="https://github.com/nst-org/exercism-java/pull/43">PR 43</a><b>Improve</b><span>Added a beginner comment to SchoolTest.java explaining the disabled tests.</span></li>
+        </ul>
+      </article>
+      <article class="tile ink"><p class="meta">NST x WorldQuant QCAP programme</p><h3>WorldQuant BRAIN</h3><p>Built and submitted quantitative alphas and reached 7 qualifying days by Oct 21, 2026. Reached the India country ranking in the WorldQuant Challenge.</p></article>
+      <article class="tile mint"><p class="meta">Open-source programme</p><h3>Social Winter of Code</h3><p>Registered as a contributor in November 2026.</p></article>
+    </div>
+  </section>
+
+  <section id="contact" aria-label="Contact">
+    <div class="bento">
+      <div class="tile s4 contact">
+        <div>
+          <h2>Let's build something.</h2>
+          <p>I'm looking for an internship, open-source projects and teams to build with. Email is the quickest way to reach me.</p>
+          <div class="btns">
+            <a class="btn dark" href="mailto:raonishanth2000@gmail.com">Email me</a>
+            <a class="btn line" href="https://www.linkedin.com/in/h-nishanth-rao-733294430/">LinkedIn</a>
+            <a class="btn line" href="https://github.com/raonishanth2000-hub">GitHub</a>
+          </div>
+        </div>
+        <dl>
+          <dt>Email</dt><dd><a href="mailto:raonishanth2000@gmail.com">raonishanth2000@gmail.com</a></dd>
+          <dt>GitHub</dt><dd><a href="https://github.com/raonishanth2000-hub">github.com/raonishanth2000-hub</a></dd>
+          <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/h-nishanth-rao-733294430/">linkedin.com/in/h-nishanth-rao-733294430</a></dd>
+          <dt>Resume</dt><dd><a href="Nishanth-Rao-Resume.pdf" target="_blank" rel="noopener">Nishanth-Rao-Resume.pdf</a></dd>
+          <dt>College</dt><dd>Newton School of Technology (S-VYASA), Bengaluru</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer><div class="wrap"><span>Nishanth Rao</span><span>Updated December 2026</span></div></footer>
+
+<script>
+/*
+  Everything that moves on this page, and where it lives:
+  1. Shifting violet gradient, floating shapes, pulsing dot, sliding skill rows -> CSS @keyframes only
+  2. Tiles popping in as you scroll, one after another                         -> IntersectionObserver below (adds the class "in")
+  3. Numbers counting up                                                       -> countUp() below
+  4. The live Bengaluru clock                                                  -> tick() below (updates once a second)
+  5. Tiles lifting when you hover, buttons and arrows nudging                  -> CSS :hover only
+  Anyone who asks their device for less motion gets none of it (see the prefers-reduced-motion block in the CSS).
+*/
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 4. clock, always in Indian Standard Time
+  var clock = document.getElementById('clock');
+  function tick() {
+    clock.textContent = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+  tick();
+  if (!reduce) setInterval(tick, 1000);
+
+  // 3. count up from 0 to the number in data-count
+  function countUp(el) {
+    var end = parseInt(el.getAttribute('data-count'), 10), start = null;
+    function step(t) {
+      if (start === null) start = t;
+      var p = Math.min(1, (t - start) / 1200);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  }
+
+  // 2. give each tile a small delay based on its place in its grid, then reveal it when it scrolls into view
+  document.querySelectorAll('.bento').forEach(function (grid) {
+    Array.prototype.forEach.call(grid.children, function (tile, i) { tile.style.setProperty('--d', (i * 0.08) + 's'); });
+  });
+  var tiles = document.querySelectorAll('.tile');
+  if (reduce || !('IntersectionObserver' in window)) {
+    tiles.forEach(function (t) { t.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var t = e.target;
+        t.classList.add('in');
+        t.querySelectorAll('[data-count]').forEach(countUp);
+        // once it has appeared, remove the delay so hovering feels instant
+        setTimeout(function () { t.style.setProperty('--d', '0s'); }, 1600);
+        io.unobserve(t);
+      });
+    }, { threshold: 0.12 });
+    tiles.forEach(function (t) { io.observe(t); });
+  }
+})();
+</script>
+</body>
+</html>
